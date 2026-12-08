@@ -25,11 +25,15 @@
     position:sticky; top:0; background:rgba(10,10,10,.92);
     backdrop-filter:blur(10px); z-index:10;
   }
-  .marca{display:flex;align-items:center;gap:12px;font-weight:800;
+  .marca{display:flex;align-items:center;gap:14px;font-weight:800;
           letter-spacing:.14em;font-size:.82rem;color:var(--gold)}
+  .marca img{height:46px;width:auto;display:block}
+  .marca .assinatura{display:flex;align-items:center;gap:9px}
   .marca .pts{width:9px;height:9px;background:var(--gold);
                border-radius:50%;box-shadow:0 0 12px var(--gold)}
   .hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+  .hero-logo{max-width:300px;max-height:230px;width:auto;height:auto;
+              margin-bottom:30px;display:block;object-fit:contain}
   .eyebrow{color:var(--gold);font-size:.74rem;font-weight:700;
             letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
   h1{
@@ -77,6 +81,12 @@
   footer{padding:38px 0 54px;color:var(--gray);font-size:.8rem}
   footer strong{color:var(--gold)}
   .aviso{margin-top:14px;font-size:.76rem;color:#6b6b6b}
+  /* a logo ja diz o nome: o h1 continua no HTML (SEO e leitor de tela),
+     mas nao se repete na tela */
+  .so-leitor{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
 </style>
 </head>
 <body>
@@ -87,6 +97,7 @@
 <main>
   <div class="wrap">
     <div class="hero">
+      
       <div class="eyebrow">Projeto A1ELOS</div>
       <div class="selo">Em definição</div>
       <h1>BlockBuster</h1>
@@ -94,6 +105,10 @@
       <div class="acoes"><a class="btn-ouro" href="https://github.com/arvigne-a1elos/BlockBuster">Ver o repositório</a></div>
     </div>
   </div>
+
+  <div id="zonaTopo"></div>
+
+  <div id="zonaCentral"></div>
 
   <div class="wrap"><section>
     <h2>O que é</h2>
@@ -110,9 +125,24 @@
     <div class="grade"><div class="card"><h3>Governança</h3><p>Estado, decisões e como retomar documentados.</p></div><div class="card"><h3>Base técnica</h3><p>Repositório pronto para receber o código.</p></div><div class="card"><h3>Disco</h3><p>Base reutilizável da A1ELOS já instalada.</p></div></div>
   </section></div>
 
+  <div id="zonaBase"></div>
+
   <div class="wrap"><section>
     <h2>Situação</h2>
     <ul class="lista"><li>Repositório com governança e índice</li><li>Escopo funcional não definido</li><li>Base reutilizável (disco) já instalada</li></ul>
+  </section></div>
+  <div class="wrap"><section>
+    <h2>Divulgue com o VIS</h2>
+    <div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1 1 320px">
+        <h3>Comece a vender sem gastar</h3>
+        <p>O VIS gera o criativo, a página e o texto de cada canal, de graça,
+           em 14 idiomas. É o primeiro salto de quem quer começar a vender
+           hoje.</p>
+      </div>
+      <a class="btn btn-ouro" href="https://arvigne-a1elos.github.io/VIS/"
+         style="flex:0 0 auto">Conhecer o VIS</a>
+    </div>
   </section></div>
 </main>
 
@@ -120,5 +150,6 @@
   <strong>A1ELOS</strong> · BlockBuster · 2026
   <div class="aviso">Página de apresentação. Escopo em definição.</div>
 </div></footer>
+<script src="banners.js"></script>
 </body>
 </html>
